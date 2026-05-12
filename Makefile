@@ -11,11 +11,10 @@ $(MANPAGE): $(DOCFILES)
 	make -C doc/ man
 
 build:
-	meson setup $@ -Dtcadsdll_include=/usr/include -Dtcadsdll_lib=/usr/lib
+	meson setup $@
 
 install: $(BINARY) $(TCBINARY) $(MANPAGE)
 	install --mode=755 -D $(BINARY) "$(DESTDIR)$(prefix)/bin/$(notdir $(BINARY))"
-	install --mode=755 -D $(TCBINARY) "$(DESTDIR)$(prefix)/bin/$(notdir $(TCBINARY))"
 	install --mode=755 -D $(LIBRARY) "$(DESTDIR)$(prefix)/lib/$(notdir $(LIBRARY))"
 	install --mode=755 -D $(MANPAGE) "$(DESTDIR)$(prefix)/share/man/man1/$(notdir $(MANPAGE))"
 	find AdsLib -type f -name "*.h" -exec install --mode=644 -D {} "$(DESTDIR)$(prefix)/include/{}" \;
